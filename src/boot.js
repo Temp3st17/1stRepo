@@ -1,0 +1,2 @@
+// Signs are drawn to canvas, so wait for the lettering before building the city.
+Promise.race([Promise.all([document.fonts.load('40px Sign', 'A'), document.fonts.load('700 40px Kanji', '食')]), new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(() => new Promise(r => setTimeout(r, 30))).then(() => import('./main.js')).catch(e => { const l = document.getElementById('load'); if (l) l.textContent = 'The game could not start. It needs a browser with WebGL 2 and graphics acceleration switched on. (' + e.message + ')'; console.error(e); });
